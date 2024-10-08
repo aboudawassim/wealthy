@@ -1,0 +1,138 @@
+'use client'
+
+import Link from 'next/link'
+import { Button } from "@/components/ui/button"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
+import { CheckCircle, FileText, Shield, Clock, ArrowRight, Home, Key, Calculator, Percent, FileSearch, ClipboardCheck } from 'lucide-react'
+
+export function MortgageHomeFinanceDocumentsComponent() {
+  return (
+    <div className="min-h-screen bg-background">
+      <main className="container mx-auto px-4 py-8">
+        <section className="text-center mb-12 mt-16">
+          <h1 className="text-4xl font-bold mb-4">Mortgage & Home Finance Document Services</h1>
+          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+            Expert document preparation and clearance services for all your mortgage and home finance needs. We ensure accuracy, compliance, and efficiency to streamline your home buying process.
+          </p>
+        </section>
+
+        <section className="mb-16">
+          <h2 className="text-3xl font-semibold text-center mb-8">Our Mortgage & Home Finance Document Services</h2>
+          <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+            {[
+              { icon: <Home className="h-8 w-8 mb-4 text-primary" />, title: "Mortgage Application Forms", description: "Precise completion of mortgage application forms, ensuring all required information is accurately filled." },
+              { icon: <Key className="h-8 w-8 mb-4 text-primary" />, title: "Property Ownership Documents", description: "Preparation and verification of property deeds, titles, and other ownership-related documents." },
+              { icon: <Calculator className="h-8 w-8 mb-4 text-primary" />, title: "Financial Statement Preparation", description: "Detailed compilation of income statements, asset declarations, and other financial documents required for mortgage applications." },
+              { icon: <Percent className="h-8 w-8 mb-4 text-primary" />, title: "Interest Rate Comparison Sheets", description: "Creation of comprehensive interest rate comparison documents to help you make informed decisions." },
+              { icon: <FileSearch className="h-8 w-8 mb-4 text-primary" />, title: "Property Valuation Reports", description: "Assistance in preparing and reviewing property valuation reports and related documentation." },
+              { icon: <ClipboardCheck className="h-8 w-8 mb-4 text-primary" />, title: "Closing Documents", description: "Meticulous preparation and review of all closing documents to ensure a smooth property transfer." },
+            ].map((service, index) => (
+              <Card key={index} className="text-center">
+                <CardHeader>
+                  <div className="flex justify-center">{service.icon}</div>
+                  <CardTitle className="text-xl">{service.title}</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <p>{service.description}</p>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </section>
+
+        <section className="mb-16">
+          <h2 className="text-3xl font-semibold text-center mb-8">Why Choose Our Mortgage & Home Finance Document Services?</h2>
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+            {[
+              { icon: <CheckCircle className="h-10 w-10 text-primary" />, title: "Unmatched Accuracy", description: "Our expert team ensures error-free document preparation, reducing delays in your mortgage process." },
+              { icon: <Shield className="h-10 w-10 text-primary" />, title: "Data Security", description: "Your sensitive financial information is protected with state-of-the-art security measures." },
+              { icon: <Clock className="h-10 w-10 text-primary" />, title: "Rapid Turnaround", description: "We provide quick processing times to keep your home buying journey on track." },
+              { icon: <FileText className="h-10 w-10 text-primary" />, title: "Regulatory Compliance", description: "We stay up-to-date with all local and international mortgage regulations." },
+            ].map((benefit, index) => (
+              <Card key={index} className="text-center">
+                <CardHeader>
+                  <div className="flex justify-center mb-4">{benefit.icon}</div>
+                  <CardTitle>{benefit.title}</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <p>{benefit.description}</p>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </section>
+
+        <section className="mb-16">
+          <h2 className="text-3xl font-semibold text-center mb-8">Our Mortgage & Home Finance Document Process</h2>
+          <div className="max-w-3xl mx-auto">
+            <ol className="relative border-l border-gray-200 dark:border-gray-700">
+              {[
+                { title: "Initial Consultation", description: "We discuss your specific mortgage needs and gather preliminary information." },
+                { title: "Document Checklist", description: "We provide a comprehensive checklist of required documents for your mortgage application." },
+                { title: "Information Gathering", description: "We assist you in collecting all necessary financial and property-related information." },
+                { title: "Document Preparation", description: "Our experts meticulously prepare and fill out all required mortgage documents." },
+                { title: "Review and Verification", description: "We conduct a thorough review to ensure all documents are accurate and complete." },
+                { title: "Final Package Assembly", description: "We compile all documents into a well-organized package ready for submission." },
+              ].map((step, index) => (
+                <li key={index} className="mb-10 ml-6">
+<span className="absolute flex items-center justify-center w-8 h-8 bg-[#F1B300] rounded-[50%] -left-4 ring-4 ring-background text-[#ffffff]">                    {index + 1}
+                  </span>
+                  <h3 className="font-semibold text-lg mb-1">{step.title}</h3>
+                  <p className="text-muted-foreground">{step.description}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        <section className="text-center mb-16">
+          <h2 className="text-3xl font-semibold mb-4">Ready to Streamline Your Mortgage Application?</h2>
+          <p className="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
+            Let Welthy Services handle your mortgage and home finance documentation with expertise and precision. Contact us today for a personalized consultation and take the first step towards your new home.
+          </p>
+          <Button asChild size="lg">
+            <Link href="/contact">
+              Get Started <ArrowRight className="ml-2 h-5 w-5" />
+            </Link>
+          </Button>
+        </section>
+
+        <section className="mb-16">
+          <h2 className="text-3xl font-semibold text-center mb-8">Frequently Asked Questions</h2>
+          <div className="max-w-3xl mx-auto">
+            <Accordion type="single" collapsible className="w-full">
+              {[
+                { 
+                  question: "What types of mortgage documents do you handle?", 
+                  answer: "We handle a wide range of mortgage documents including loan applications, property deeds, financial statements, tax returns, employment verification, bank statements, and closing documents. Our services cover documentation for conventional mortgages, FHA loans, VA loans, and other types of home financing."
+                },
+                { 
+                  question: "How long does the mortgage document preparation process usually take?", 
+                  answer: "The timeline can vary depending on the complexity of your mortgage application and the required documentation. However, we typically complete most document preparations within 3-5 business days. We always strive to work within your timeline and can expedite the process if needed."
+                },
+                { 
+                  question: "Can you help with refinancing documentation as well?", 
+                  answer: "We assist with all types of mortgage-related documentation, including refinancing. Our experts can help prepare the necessary documents for rate-and-term refinances, cash-out refinances, and other refinancing options."
+                },
+                { 
+                  question: "How do you ensure the accuracy of the financial information in the documents?", 
+                  answer: "We have a rigorous multi-step verification process. First, we carefully review all the information provided. Then, we cross-check this against supporting documents. Finally, we use advanced software to perform calculations and detect any inconsistencies. Our team of experts also conducts a final review before the documents are finalized."
+                },
+                { 
+                  question: "Do you provide guidance on which documents are needed for my specific mortgage situation?", 
+                  answer: "Yes, we do. During our initial consultation, we assess your specific situation and provide a comprehensive checklist of all required documents. We also offer ongoing support and guidance throughout the process, ensuring you have all the necessary documentation for a smooth mortgage application."
+                },
+              ].map((faq, index) => (
+                <AccordionItem key={index} value={`item-${index}`}>
+                  <AccordionTrigger>{faq.question}</AccordionTrigger>
+                  <AccordionContent>{faq.answer}</AccordionContent>
+                </AccordionItem>
+              ))}
+            </Accordion>
+          </div>
+        </section>
+      </main>
+    </div>
+  )
+}
